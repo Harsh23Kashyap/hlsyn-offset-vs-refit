@@ -1,0 +1,274 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Refit adaptation beat offset adaptation on 10 of 12 held-out HLSyn kernels (exact two-sided sign test p = 0.039), so for this small tree model the 10-design gain is not just a per-kernel offset.",
+   "display_values": [
+    "10",
+    "12",
+    "0.039"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Offset did better on 2 kernels: v20 trmm-opt (d = -0.078) and v18 fdtd-2d (d = -0.136).",
+   "display_values": [
+    "2",
+    "-0.078",
+    "-0.136"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Mean d over 12 kernels was 0.399 log2 PERF RMSE, 95% t interval 0.194 to 0.604.",
+   "display_values": [
+    "0.399",
+    "95",
+    "0.194",
+    "0.604",
+    "12"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Log2 PERF RMSE on v20: transductive 0.831, zero-shot 4.642, refit 1.509, offset 1.989. On v18: 0.775, 3.104, 1.437, 1.756.",
+   "display_values": [
+    "0.831",
+    "4.642",
+    "1.509",
+    "1.989",
+    "0.775",
+    "3.104",
+    "1.437",
+    "1.756"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Both tool versions reproduce the paper's ordering: zero-shot error above transductive, and 10-design adaptation below zero-shot.",
+   "display_values": [
+    "10"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The mean zero-shot bias share was 0.629 over 12 kernels, above the 0.5 the calibration reading predicted, yet refit still won.",
+   "display_values": [
+    "0.629",
+    "12",
+    "0.5"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "For resource targets, refit had lower RMSE than offset on 12 of 12 kernels for DSP, 12 of 12 for BRAM, 10 of 12 for LUT and 9 of 12 for FF (descriptive, no test).",
+   "display_values": [
+    "12",
+    "10",
+    "9"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "An independent validator passed 174 of 174 checks and rejected 7 of 7 planted corruptions.",
+   "display_values": [
+    "174",
+    "7"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun gave byte-identical outputs: 1,566 fields compared, maximum per-kernel d difference 0.0.",
+   "display_values": [
+    "1,566",
+    "1566",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The released v20 data has 28 kernels and 4,233 kept designs; the paper's Table 4 lists 29 kernels and 5,027 regression designs.",
+   "display_values": [
+    "28",
+    "4,233",
+    "4233",
+    "29",
+    "5,027",
+    "5027",
+    "4"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The model is one small gradient-boosted tree per target on 7 source counts and 36 pragma features, not the paper's encoders; refit at sample weight 20 stands in for 10 epochs of fine-tuning.",
+   "display_values": [
+    "7",
+    "36",
+    "20",
+    "10"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The same test on the paper's GNN-DSE or transformer baselines is unrun.",
+   "display_values": []
+  },
+  {
+   "id": "C13",
+   "text": "Per held-out kernel, log2 PERF RMSE as zero-shot, offset, refit, then d (offset minus refit), each adaptation value a mean over 5 draws of 10 designs. v20: covariance 5.970, 1.752, 1.294, d = 0.459; fdtd-2d-large 8.385, 2.509, 1.419, d = 1.090; gemm-ncubed 3.358, 3.314, 2.904, d = 0.410; gemm-p-large 5.735, 1.552, 0.906, d = 0.646; symm 1.052, 1.077, 0.726, d = 0.352; trmm-opt 3.350, 1.729, 1.807, d = -0.078. v18: doitgen-red 2.552, 1.401, 0.788, d = 0.613; fdtd-2d 1.357, 0.905, 1.041, d = -0.136; gemm-ncubed 3.712, 3.134, 2.934, d = 0.200; jacobi-2d 1.972, 1.135, 0.761, d = 0.373; stencil-3d 4.496, 1.258, 0.858, d = 0.401; trmm-opt 4.533, 2.701, 2.240, d = 0.460.",
+   "display_values": [
+    "5.970",
+    "1.752",
+    "1.294",
+    "0.459",
+    "8.385",
+    "2.509",
+    "1.419",
+    "1.090",
+    "3.358",
+    "3.314",
+    "2.904",
+    "0.410",
+    "5.735",
+    "1.552",
+    "0.906",
+    "0.646",
+    "1.052",
+    "1.077",
+    "0.726",
+    "0.352",
+    "3.350",
+    "1.729",
+    "1.807",
+    "-0.078",
+    "2.552",
+    "1.401",
+    "0.788",
+    "0.613",
+    "1.357",
+    "0.905",
+    "1.041",
+    "-0.136",
+    "3.712",
+    "3.134",
+    "2.934",
+    "0.200",
+    "1.972",
+    "1.135",
+    "0.761",
+    "0.373",
+    "4.496",
+    "1.258",
+    "0.858",
+    "0.401",
+    "4.533",
+    "2.701",
+    "2.240",
+    "0.460",
+    "5",
+    "10"
+   ]
+  }
+ ],
+ "kernels": [
+  {
+   "version": "v20",
+   "kernel": "covariance",
+   "ind": "5.970",
+   "adapt_offset": "1.752",
+   "adapt_refit": "1.294",
+   "diff_offset_minus_refit": "0.459"
+  },
+  {
+   "version": "v20",
+   "kernel": "fdtd-2d-large",
+   "ind": "8.385",
+   "adapt_offset": "2.509",
+   "adapt_refit": "1.419",
+   "diff_offset_minus_refit": "1.090"
+  },
+  {
+   "version": "v20",
+   "kernel": "gemm-ncubed",
+   "ind": "3.358",
+   "adapt_offset": "3.314",
+   "adapt_refit": "2.904",
+   "diff_offset_minus_refit": "0.410"
+  },
+  {
+   "version": "v20",
+   "kernel": "gemm-p-large",
+   "ind": "5.735",
+   "adapt_offset": "1.552",
+   "adapt_refit": "0.906",
+   "diff_offset_minus_refit": "0.646"
+  },
+  {
+   "version": "v20",
+   "kernel": "symm",
+   "ind": "1.052",
+   "adapt_offset": "1.077",
+   "adapt_refit": "0.726",
+   "diff_offset_minus_refit": "0.352"
+  },
+  {
+   "version": "v20",
+   "kernel": "trmm-opt",
+   "ind": "3.350",
+   "adapt_offset": "1.729",
+   "adapt_refit": "1.807",
+   "diff_offset_minus_refit": "-0.078"
+  },
+  {
+   "version": "v18",
+   "kernel": "doitgen-red",
+   "ind": "2.552",
+   "adapt_offset": "1.401",
+   "adapt_refit": "0.788",
+   "diff_offset_minus_refit": "0.613"
+  },
+  {
+   "version": "v18",
+   "kernel": "fdtd-2d",
+   "ind": "1.357",
+   "adapt_offset": "0.905",
+   "adapt_refit": "1.041",
+   "diff_offset_minus_refit": "-0.136"
+  },
+  {
+   "version": "v18",
+   "kernel": "gemm-ncubed",
+   "ind": "3.712",
+   "adapt_offset": "3.134",
+   "adapt_refit": "2.934",
+   "diff_offset_minus_refit": "0.200"
+  },
+  {
+   "version": "v18",
+   "kernel": "jacobi-2d",
+   "ind": "1.972",
+   "adapt_offset": "1.135",
+   "adapt_refit": "0.761",
+   "diff_offset_minus_refit": "0.373"
+  },
+  {
+   "version": "v18",
+   "kernel": "stencil-3d",
+   "ind": "4.496",
+   "adapt_offset": "1.258",
+   "adapt_refit": "0.858",
+   "diff_offset_minus_refit": "0.401"
+  },
+  {
+   "version": "v18",
+   "kernel": "trmm-opt",
+   "ind": "4.533",
+   "adapt_offset": "2.701",
+   "adapt_refit": "2.240",
+   "diff_offset_minus_refit": "0.460"
+  }
+ ],
+ "data_sha256": "644dd4e773b6fde59ab88c1b6c5bc92fc0dcac12ca0633176994846c8cd7c23e"
+}

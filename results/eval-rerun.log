@@ -1,0 +1,13 @@
+{
+ "endpoint": "held-out kernels (of 12) where offset RMSE exceeds refit RMSE, log2 PERF",
+ "sign_test": {
+  "n": 12,
+  "positive": 10,
+  "p": 0.03857421875
+ },
+ "tie": 0.01,
+ "min_nontied": 10,
+ "alpha": 0.05,
+ "verdict": "refuted"
+}
+exit 0

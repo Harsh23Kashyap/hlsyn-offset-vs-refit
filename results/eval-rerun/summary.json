@@ -1,0 +1,482 @@
+{
+ "primary": {
+  "endpoint": "held-out kernels (of 12) where offset RMSE exceeds refit RMSE, log2 PERF",
+  "sign_test": {
+   "n": 12,
+   "positive": 10,
+   "p": 0.03857421875
+  },
+  "tie": 0.01,
+  "min_nontied": 10,
+  "alpha": 0.05,
+  "verdict": "refuted"
+ },
+ "secondary_mean_diff": {
+  "mean": 0.39911791264741475,
+  "sd": 0.32311906586285555,
+  "ci95": [
+   0.1938178527995639,
+   0.6044179724952656
+  ],
+  "n": 12
+ },
+ "mechanism_check": {
+  "mean_bias_share_log2_perf": 0.6286595821131966,
+  "threshold": 0.5,
+  "n_kernels": 12
+ },
+ "per_version": {
+  "v20": {
+   "trans": 0.830942596699233,
+   "ind": 4.641925904092706,
+   "adapt_refit": 1.5092589583641844,
+   "adapt_offset": 1.9889734609307388,
+   "per_kernel": {
+    "covariance": {
+     "ind": 5.97040076780866,
+     "adapt_refit": 1.2936954723181724,
+     "adapt_offset": 1.7524952127006075,
+     "diff_offset_minus_refit": 0.4587997403824351
+    },
+    "fdtd-2d-large": {
+     "ind": 8.38537607853106,
+     "adapt_refit": 1.4186913275623494,
+     "adapt_offset": 2.5090237393259827,
+     "diff_offset_minus_refit": 1.0903324117636333
+    },
+    "gemm-ncubed": {
+     "ind": 3.358398150300472,
+     "adapt_refit": 2.9039314272762278,
+     "adapt_offset": 3.3139104756269497,
+     "diff_offset_minus_refit": 0.40997904835072196
+    },
+    "gemm-p-large": {
+     "ind": 5.734651517964563,
+     "adapt_refit": 0.9064532056485801,
+     "adapt_offset": 1.5524308364206303,
+     "diff_offset_minus_refit": 0.6459776307720502
+    },
+    "symm": {
+     "ind": 1.0522730389903596,
+     "adapt_refit": 0.72586713932861,
+     "adapt_offset": 1.0773903354413346,
+     "diff_offset_minus_refit": 0.35152319611272453
+    },
+    "trmm-opt": {
+     "ind": 3.350455870961125,
+     "adapt_refit": 1.8069151780511667,
+     "adapt_offset": 1.7285901660689291,
+     "diff_offset_minus_refit": -0.07832501198223762
+    }
+   },
+   "ordering": {
+    "ind_above_trans": true,
+    "refit_below_ind": true
+   },
+   "secondary_util": {
+    "util-DSP": {
+     "trans": 0.048480272231533,
+     "ind": 0.16449122231509317,
+     "adapt_refit": 0.07074491608946794,
+     "adapt_offset": 0.09527199919393596,
+     "per_kernel": {
+      "covariance": {
+       "ind": 0.17736058889071069,
+       "adapt_refit": 0.0469006854163545,
+       "adapt_offset": 0.08127114017905882,
+       "diff_offset_minus_refit": 0.03437045476270432
+      },
+      "fdtd-2d-large": {
+       "ind": 0.3924084003199606,
+       "adapt_refit": 0.10618571963644888,
+       "adapt_offset": 0.1443104717273138,
+       "diff_offset_minus_refit": 0.03812475209086491
+      },
+      "gemm-ncubed": {
+       "ind": 0.14928611744239317,
+       "adapt_refit": 0.11724430186278456,
+       "adapt_offset": 0.14094213231833602,
+       "diff_offset_minus_refit": 0.02369783045555146
+      },
+      "gemm-p-large": {
+       "ind": 0.1440587351432197,
+       "adapt_refit": 0.04414570429799648,
+       "adapt_offset": 0.0852972062867356,
+       "diff_offset_minus_refit": 0.04115150198873911
+      },
+      "symm": {
+       "ind": 0.016906460706105273,
+       "adapt_refit": 0.01098705473388116,
+       "adapt_offset": 0.01512715155385154,
+       "diff_offset_minus_refit": 0.004140096819970379
+      },
+      "trmm-opt": {
+       "ind": 0.10692703138816954,
+       "adapt_refit": 0.09900603058934206,
+       "adapt_offset": 0.10468389309832012,
+       "diff_offset_minus_refit": 0.00567786250897806
+      }
+     }
+    },
+    "util-BRAM": {
+     "trans": 0.01296167088482005,
+     "ind": 0.10960617497741776,
+     "adapt_refit": 0.040162469642886625,
+     "adapt_offset": 0.05304948073836719,
+     "per_kernel": {
+      "covariance": {
+       "ind": 0.04194687668847867,
+       "adapt_refit": 0.025779047364400547,
+       "adapt_offset": 0.043418967205764276,
+       "diff_offset_minus_refit": 0.01763991984136373
+      },
+      "fdtd-2d-large": {
+       "ind": 0.404926637762324,
+       "adapt_refit": 0.06968634085105341,
+       "adapt_offset": 0.11760331586806991,
+       "diff_offset_minus_refit": 0.0479169750170165
+      },
+      "gemm-ncubed": {
+       "ind": 0.026883768981343977,
+       "adapt_refit": 0.02323963479017014,
+       "adapt_offset": 0.026193107250008146,
+       "diff_offset_minus_refit": 0.0029534724598380066
+      },
+      "gemm-p-large": {
+       "ind": 0.14023671035665744,
+       "adapt_refit": 0.09014318285517982,
+       "adapt_offset": 0.09135682160835547,
+       "diff_offset_minus_refit": 0.0012136387531756498
+      },
+      "symm": {
+       "ind": 0.022963984939135474,
+       "adapt_refit": 0.013773706755058712,
+       "adapt_offset": 0.020934773869875814,
+       "diff_offset_minus_refit": 0.007161067114817102
+      },
+      "trmm-opt": {
+       "ind": 0.020679071136567004,
+       "adapt_refit": 0.018352905241457173,
+       "adapt_offset": 0.018789898628129492,
+       "diff_offset_minus_refit": 0.00043699338667231927
+      }
+     }
+    },
+    "util-LUT": {
+     "trans": 0.047876802079672834,
+     "ind": 0.15863876967220963,
+     "adapt_refit": 0.10882238302321885,
+     "adapt_offset": 0.134403450000386,
+     "per_kernel": {
+      "covariance": {
+       "ind": 0.23618776874615255,
+       "adapt_refit": 0.15911882591973867,
+       "adapt_offset": 0.1855384124791037,
+       "diff_offset_minus_refit": 0.02641958655936502
+      },
+      "fdtd-2d-large": {
+       "ind": 0.09714359001354314,
+       "adapt_refit": 0.10143925086755154,
+       "adapt_offset": 0.0962903679862405,
+       "diff_offset_minus_refit": -0.0051488828813110454
+      },
+      "gemm-ncubed": {
+       "ind": 0.11574842068038037,
+       "adapt_refit": 0.08368510627948259,
+       "adapt_offset": 0.1281956044162419,
+       "diff_offset_minus_refit": 0.04451049813675931
+      },
+      "gemm-p-large": {
+       "ind": 0.2942858174805695,
+       "adapt_refit": 0.15587635270730354,
+       "adapt_offset": 0.20413056061017895,
+       "diff_offset_minus_refit": 0.04825420790287541
+      },
+      "symm": {
+       "ind": 0.07589170537668098,
+       "adapt_refit": 0.05415807511158279,
+       "adapt_offset": 0.06980812691596319,
+       "diff_offset_minus_refit": 0.0156500518043804
+      },
+      "trmm-opt": {
+       "ind": 0.13257531573593126,
+       "adapt_refit": 0.09865668725365387,
+       "adapt_offset": 0.12245762759458792,
+       "diff_offset_minus_refit": 0.02380094034093405
+      }
+     }
+    },
+    "util-FF": {
+     "trans": 0.042620880655867686,
+     "ind": 0.09798197402332347,
+     "adapt_refit": 0.05439016689713047,
+     "adapt_offset": 0.06483336321156562,
+     "per_kernel": {
+      "covariance": {
+       "ind": 0.08027743775356909,
+       "adapt_refit": 0.08620570484795957,
+       "adapt_offset": 0.08328084502960342,
+       "diff_offset_minus_refit": -0.0029248598183561486
+      },
+      "fdtd-2d-large": {
+       "ind": 0.24454273099500434,
+       "adapt_refit": 0.053328062858796564,
+       "adapt_offset": 0.04204415227117076,
+       "diff_offset_minus_refit": -0.011283910587625803
+      },
+      "gemm-ncubed": {
+       "ind": 0.06569851412749823,
+       "adapt_refit": 0.04575668990320831,
+       "adapt_offset": 0.0723183504643277,
+       "diff_offset_minus_refit": 0.026561660561119395
+      },
+      "gemm-p-large": {
+       "ind": 0.09562599348990472,
+       "adapt_refit": 0.06305490307781099,
+       "adapt_offset": 0.09211724629904608,
+       "diff_offset_minus_refit": 0.02906234322123509
+      },
+      "symm": {
+       "ind": 0.04046454799921822,
+       "adapt_refit": 0.031489401806578624,
+       "adapt_offset": 0.04000791427544357,
+       "diff_offset_minus_refit": 0.008518512468864946
+      },
+      "trmm-opt": {
+       "ind": 0.061282619774746264,
+       "adapt_refit": 0.046506238888428766,
+       "adapt_offset": 0.05923167092980214,
+       "diff_offset_minus_refit": 0.012725432041373372
+      }
+     }
+    }
+   }
+  },
+  "v18": {
+   "trans": 0.7751797660932437,
+   "ind": 3.1035201849469605,
+   "adapt_refit": 1.4371309177679013,
+   "adapt_offset": 1.755652240496176,
+   "per_kernel": {
+    "doitgen-red": {
+     "ind": 2.5518897490570085,
+     "adapt_refit": 0.787998471883227,
+     "adapt_offset": 1.4009092418609916,
+     "diff_offset_minus_refit": 0.6129107699777646
+    },
+    "fdtd-2d": {
+     "ind": 1.357160409684151,
+     "adapt_refit": 1.041042692056603,
+     "adapt_offset": 0.9054047514401091,
+     "diff_offset_minus_refit": -0.1356379406164938
+    },
+    "gemm-ncubed": {
+     "ind": 3.71193149249661,
+     "adapt_refit": 2.934239381543379,
+     "adapt_offset": 3.133958559711731,
+     "diff_offset_minus_refit": 0.19971917816835205
+    },
+    "jacobi-2d": {
+     "ind": 1.9719171716604984,
+     "adapt_refit": 0.761478079228189,
+     "adapt_offset": 1.1346967584322194,
+     "diff_offset_minus_refit": 0.3732186792040304
+    },
+    "stencil-3d": {
+     "ind": 4.495701302103473,
+     "adapt_refit": 0.8576209155570634,
+     "adapt_offset": 1.2582062156239957,
+     "diff_offset_minus_refit": 0.40058530006693227
+    },
+    "trmm-opt": {
+     "ind": 4.53252098468002,
+     "adapt_refit": 2.2404059663389466,
+     "adapt_offset": 2.700737915908011,
+     "diff_offset_minus_refit": 0.4603319495690643
+    }
+   },
+   "ordering": {
+    "ind_above_trans": true,
+    "refit_below_ind": true
+   },
+   "secondary_util": {
+    "util-DSP": {
+     "trans": 0.04734959582865323,
+     "ind": 0.09231400460405463,
+     "adapt_refit": 0.06327353315518748,
+     "adapt_offset": 0.08808070367160524,
+     "per_kernel": {
+      "doitgen-red": {
+       "ind": 0.03653054760911682,
+       "adapt_refit": 0.021768711583200373,
+       "adapt_offset": 0.03599161575257452,
+       "diff_offset_minus_refit": 0.014222904169374148
+      },
+      "fdtd-2d": {
+       "ind": 0.14411441916015041,
+       "adapt_refit": 0.12429062066295919,
+       "adapt_offset": 0.14454186778415426,
+       "diff_offset_minus_refit": 0.020251247121195068
+      },
+      "gemm-ncubed": {
+       "ind": 0.1763417190247912,
+       "adapt_refit": 0.13043138750693675,
+       "adapt_offset": 0.16717918202014218,
+       "diff_offset_minus_refit": 0.03674779451320542
+      },
+      "jacobi-2d": {
+       "ind": 0.12277121385474529,
+       "adapt_refit": 0.061002386239604134,
+       "adapt_offset": 0.11775021135541977,
+       "diff_offset_minus_refit": 0.05674782511581564
+      },
+      "stencil-3d": {
+       "ind": 0.02620863176235869,
+       "adapt_refit": 0.01061657471261367,
+       "adapt_offset": 0.020884440738777627,
+       "diff_offset_minus_refit": 0.010267866026163957
+      },
+      "trmm-opt": {
+       "ind": 0.04791749621316532,
+       "adapt_refit": 0.03153151822581072,
+       "adapt_offset": 0.042136904378562996,
+       "diff_offset_minus_refit": 0.010605386152752277
+      }
+     }
+    },
+    "util-BRAM": {
+     "trans": 0.06366045092085085,
+     "ind": 0.13565736969140932,
+     "adapt_refit": 0.08423416526144573,
+     "adapt_offset": 0.11815931443233367,
+     "per_kernel": {
+      "doitgen-red": {
+       "ind": 0.04185411532524998,
+       "adapt_refit": 0.029699436978607448,
+       "adapt_offset": 0.045219957568380625,
+       "diff_offset_minus_refit": 0.015520520589773178
+      },
+      "fdtd-2d": {
+       "ind": 0.217445315519572,
+       "adapt_refit": 0.1389956290684636,
+       "adapt_offset": 0.1413856848227884,
+       "diff_offset_minus_refit": 0.002390055754324799
+      },
+      "gemm-ncubed": {
+       "ind": 0.07658638707492273,
+       "adapt_refit": 0.07684300530879648,
+       "adapt_offset": 0.08055876356428157,
+       "diff_offset_minus_refit": 0.003715758255485091
+      },
+      "jacobi-2d": {
+       "ind": 0.2291840544338627,
+       "adapt_refit": 0.0869779488952681,
+       "adapt_offset": 0.1996441463133763,
+       "diff_offset_minus_refit": 0.1126661974181082
+      },
+      "stencil-3d": {
+       "ind": 0.031827938296237715,
+       "adapt_refit": 0.024114486486651175,
+       "adapt_offset": 0.0322886496905865,
+       "diff_offset_minus_refit": 0.008174163203935325
+      },
+      "trmm-opt": {
+       "ind": 0.21704640749861084,
+       "adapt_refit": 0.14877448483088754,
+       "adapt_offset": 0.2098586846345886,
+       "diff_offset_minus_refit": 0.061084199803701056
+      }
+     }
+    },
+    "util-LUT": {
+     "trans": 0.053648594168018836,
+     "ind": 0.11473934471952651,
+     "adapt_refit": 0.07525675320429173,
+     "adapt_offset": 0.09971515028900788,
+     "per_kernel": {
+      "doitgen-red": {
+       "ind": 0.022024072145324623,
+       "adapt_refit": 0.017740519485773577,
+       "adapt_offset": 0.021114149868361482,
+       "diff_offset_minus_refit": 0.003373630382587905
+      },
+      "fdtd-2d": {
+       "ind": 0.20494690450297048,
+       "adapt_refit": 0.1436493428166994,
+       "adapt_offset": 0.12960010455363036,
+       "diff_offset_minus_refit": -0.01404923826306903
+      },
+      "gemm-ncubed": {
+       "ind": 0.09003482021192483,
+       "adapt_refit": 0.07400956792043015,
+       "adapt_offset": 0.09297189465223672,
+       "diff_offset_minus_refit": 0.018962326731806575
+      },
+      "jacobi-2d": {
+       "ind": 0.1631213797161473,
+       "adapt_refit": 0.09164105088826727,
+       "adapt_offset": 0.13435837222983307,
+       "diff_offset_minus_refit": 0.042717321341565806
+      },
+      "stencil-3d": {
+       "ind": 0.01456870421085582,
+       "adapt_refit": 0.01089699548520618,
+       "adapt_offset": 0.014174429331151669,
+       "diff_offset_minus_refit": 0.0032774338459454887
+      },
+      "trmm-opt": {
+       "ind": 0.1937401875299361,
+       "adapt_refit": 0.11360304262937389,
+       "adapt_offset": 0.2060719510988339,
+       "diff_offset_minus_refit": 0.09246890846946
+      }
+     }
+    },
+    "util-FF": {
+     "trans": 0.027924622620729988,
+     "ind": 0.06827074380142381,
+     "adapt_refit": 0.04779646500677093,
+     "adapt_offset": 0.06094076678040237,
+     "per_kernel": {
+      "doitgen-red": {
+       "ind": 0.01627114447595386,
+       "adapt_refit": 0.015009519449153453,
+       "adapt_offset": 0.016390091825244184,
+       "diff_offset_minus_refit": 0.0013805723760907315
+      },
+      "fdtd-2d": {
+       "ind": 0.12980161076876287,
+       "adapt_refit": 0.09774384111754955,
+       "adapt_offset": 0.10070495538461607,
+       "diff_offset_minus_refit": 0.0029611142670665225
+      },
+      "gemm-ncubed": {
+       "ind": 0.08841656474884103,
+       "adapt_refit": 0.07210964806465804,
+       "adapt_offset": 0.08873798366138096,
+       "diff_offset_minus_refit": 0.016628335596722915
+      },
+      "jacobi-2d": {
+       "ind": 0.1392397434176549,
+       "adapt_refit": 0.07357958832142626,
+       "adapt_offset": 0.12415611643445508,
+       "diff_offset_minus_refit": 0.05057652811302882
+      },
+      "stencil-3d": {
+       "ind": 0.0065919498906319715,
+       "adapt_refit": 0.007434304755591143,
+       "adapt_offset": 0.006530118481503257,
+       "diff_offset_minus_refit": -0.0009041862740878856
+      },
+      "trmm-opt": {
+       "ind": 0.029303449506698165,
+       "adapt_refit": 0.02090188833224714,
+       "adapt_offset": 0.02912533489521462,
+       "diff_offset_minus_refit": 0.00822344656296748
+      }
+     }
+    }
+   }
+  }
+ }
+}

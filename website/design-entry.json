@@ -1,0 +1,9 @@
+{
+ "slug": "study-088",
+ "institution": "University of California, Los Angeles",
+ "area": "electronic design automation: high-level synthesis performance prediction",
+ "accent": "#985830",
+ "type_pairing": "Charter headings and text / Avenir Next labels / Menlo report figures",
+ "archetype": "synthesis report split: question, finding and saved kernel on the left, per-kernel d chart on the right, report sections below",
+ "signature": "copper trace bars: each held-out kernel's d drawn as a trace from the zero line, the selected kernel in copper"
+}

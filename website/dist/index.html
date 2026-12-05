@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>HLSyn adaptation: offset or refit</title>
+  <meta name="description" content="An independent check of whether 10-design adaptation on the HLSyn benchmark is only a per-kernel offset, with a bench for each held-out kernel.">
+  <script type="module" crossorigin src="/hlsyn-offset-vs-refit/assets/main-BnEpD3ch.js"></script>
+  <link rel="stylesheet" crossorigin href="/hlsyn-offset-vs-refit/assets/main-B_FVg6-c.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing or not valid, so no numbers are shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="hero">
+        <div class="hero-text">
+          <p class="kicker">HLSyn, NeurIPS 2023 Datasets and Benchmarks</p>
+          <h1>When an HLS predictor meets a new kernel, is 10-design adaptation only an offset?</h1>
+          <p class="lede">The HLSyn paper showed that performance predictors trained on some kernels do worse on held-out kernels, and that labels for 10 designs of the new kernel bring the error back down. We asked whether those 10 labels only fix a constant per-kernel shift.</p>
+          <div class="result">
+            <p class="result-main"><span class="fig">10 of 12</span> held-out kernels: refitting on the 10 designs beat adding a constant offset</p>
+            <p class="result-sub">Exact two-sided sign test p = <span class="fig">0.039</span>. Mean d <span class="fig">0.399</span> log2 PERF RMSE, 95% t interval <span class="fig">0.194</span> to <span class="fig">0.604</span>. Our own small tree model, not the paper's encoders.</p>
+          </div>
+          <div class="saved" aria-labelledby="saved-h">
+            <h2 id="saved-h" class="saved-title">Saved kernel: <span class="mono">v20 fdtd-2d-large</span></h2>
+            <dl class="pair-list mono-values">
+              <dt>Zero-shot</dt><dd>8.385</dd>
+              <dt>Offset</dt><dd>2.509</dd>
+              <dt>Refit</dt><dd>1.419</dd>
+            </dl>
+            <button id="inspect" class="primary" type="button">Inspect this kernel in the bench</button>
+          </div>
+        </div>
+        <figure class="chart-card" aria-labelledby="chart-cap">
+          <figcaption id="chart-cap">
+            <span class="chart-title">Our extension, 12 held-out kernels: d = offset RMSE minus refit RMSE</span>
+            <span class="chart-note">log2 PERF, each value a mean over 5 draws of 10 designs. Right of zero: refit won.</span>
+          </figcaption>
+          <div class="scroll-region" role="region" aria-label="Per-kernel d chart" tabindex="0">
+            <div id="chart"></div>
+          </div>
+        </figure>
+      </header>
+
+      <section class="band" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: what HLSyn set out to measure</h2>
+        <div class="two-col">
+          <div>
+            <h3>Goal</h3>
+            <p>Running high-level synthesis for every pragma setting of a C kernel is slow. HLSyn releases a dataset of kernels from PolyBench and MachSuite, each paired with many Merlin Compiler pragma settings and labelled by running AMD/Xilinx tools, so that learned models can predict a design's latency and resource use without a synthesis run.</p>
+          </div>
+          <div>
+            <h3>Method in plain terms</h3>
+            <p>Each design is a kernel plus its pragma choices, given to code transformers or graph neural networks as source text or a program graph. The paper scores them in three settings: test designs from kernels seen in training, zero-shot on six held-out kernels per tool version, and adaptation after labelling 10 designs of each held-out kernel. In every model and version it reports, zero-shot error sits above the seen-kernel error and adaptation brings it back down.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="repro-h">
+        <h2 id="repro-h">Our reproduction on the released v20 and v18 labels</h2>
+        <p>We reran the paper's three settings on the released labels with a small gradient-boosted tree model, one per target, on 7 source counts and 36 pragma features. Refit on the 10 designs at sample weight 20 stands in for the paper's 10 epochs of fine-tuning. Both tool versions show the paper's ordering.</p>
+        <div class="scroll-region" role="region" aria-label="Reproduction table" tabindex="0">
+          <table>
+            <caption>Log2 PERF RMSE, our run, six held-out kernels per version for the last three columns</caption>
+            <thead><tr><th scope="col">Tool version</th><th scope="col">Seen kernels</th><th scope="col">Zero-shot</th><th scope="col">Refit, 10 designs</th><th scope="col">Offset, 10 designs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">v20, Vitis 2020.2</th><td>0.831</td><td>4.642</td><td>1.509</td><td>1.989</td></tr>
+              <tr><th scope="row">v18, SDx 2018.3</th><td>0.775</td><td>3.104</td><td>1.437</td><td>1.756</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">How close: the ordering matches, the absolute values do not compare, because the paper does not state its target normalization. The released v20 data has 28 kernels and 4,233 kept designs, where the paper's Table 4 lists 29 kernels and 5,027 regression designs.</p>
+      </section>
+
+      <section class="band" aria-labelledby="ext-h">
+        <h2 id="ext-h">Our extension: offset versus refit on the 12 held-out kernels</h2>
+        <p>The offset arm keeps the zero-shot model and adds the mean residual of the 10 labelled designs. The refit arm retrains on the same 10 labels. If adaptation were only a shift, offset would match refit. Refit had lower error on 10 of 12 kernels, so for this model the 10 labels fix more than a shift.</p>
+        <ul class="facts">
+          <li>Offset did better on 2 kernels: v20 trmm-opt (d = -0.078) and v18 fdtd-2d (d = -0.136).</li>
+          <li>Mechanism check: the mean zero-shot bias share was 0.629 over 12 kernels, above the 0.5 the offset reading predicted, yet refit still won. Most zero-shot error is a level shift, and refit also removes the error left after it.</li>
+          <li>Resource targets, descriptive only: refit had lower RMSE than offset on 12 of 12 kernels for DSP, 12 of 12 for BRAM, 10 of 12 for LUT and 9 of 12 for FF.</li>
+        </ul>
+      </section>
+
+      <section class="band bench" id="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Kernel bench: one held-out kernel from our run</h2>
+        <p>Pick a held-out kernel to read its four numbers, pick a second to compare, and export the pair as a record that the bundled checker can verify against this page's data.</p>
+        <div class="controls">
+          <label>Kernel<select id="kernel"></select></label>
+          <label>Compare with<select id="compare"></select></label>
+          <div class="play">
+            <button id="play" type="button">Play through kernels</button>
+            <button id="pause" type="button">Pause</button>
+            <span id="playstate" class="muted" aria-live="polite">paused</span>
+          </div>
+        </div>
+        <div class="scroll-region" role="region" aria-label="Kernel evidence" tabindex="0">
+          <table id="evidence">
+            <caption>Log2 PERF RMSE on the kernel's test designs, our run</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col" id="col-a">Kernel</th><th scope="col" id="col-b">Compare</th></tr></thead>
+            <tbody id="evidence-body"></tbody>
+          </table>
+        </div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+        <button id="export" class="primary" type="button">Export comparison record</button>
+        <p class="muted">The record carries the package version, the data hash and the claim ids. Check it with <code>python3 website/tools/check_export.py record.json</code>.</p>
+      </section>
+
+      <section class="band more" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, limits and evidence for our run</h2>
+        <details>
+          <summary>Methods and limits of our run</summary>
+          <ul>
+            <li>One small tree model on hand-made features. The result covers what 10-design adaptation fixes for this model, not for the paper's encoders.</li>
+            <li>The same test on the paper's GNN-DSE or transformer baselines is unrun.</li>
+            <li>d per kernel is offset RMSE minus refit RMSE on log2 PERF, averaged over 5 draws of 10 designs.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence and checks for our run</summary>
+          <ul>
+            <li>An independent validator passed 174 of 174 checks and rejected 7 of 7 planted corruptions.</li>
+            <li>A clean rerun gave byte-identical outputs: 1,566 fields compared, maximum per-kernel d difference 0.0.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Bai, Sohrabizadeh, Qin, Hu, Sun and Cong, "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs", NeurIPS 2023 Datasets and Benchmarks.</li>
+            <li>Labels: the HLSyn dataset release from the UCLA-DM HLSyn repository, CC BY-SA 4.0.</li>
+            <li>Design review notes follow Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs" (HLSyn); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/hlsyn-offset-vs-refit">Source and supplied research evidence</a></p></body>
+</html>

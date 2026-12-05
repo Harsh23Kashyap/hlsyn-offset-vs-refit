@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-088-prefs"],
+  "steps": [
+    {"name": "select v18 fdtd-2d", "actions": [{"select": ["#kernel", "v18/fdtd-2d"]}], "expect": [{"text": ["#verdict", "v18 fdtd-2d: offset won"]}, {"text": ["#evidence-body", "-0.136"]}]},
+    {"name": "compare with v20 symm", "actions": [{"select": ["#compare", "v20/symm"]}], "expect": [{"text": ["#col-b", "v20 symm"]}, {"text": ["#evidence-body", "0.352"]}]},
+    {"name": "inspect saved kernel", "actions": [{"click": "#inspect"}], "expect": [{"text": ["#col-a", "v20 fdtd-2d-large"]}, {"text": ["#evidence-body", "8.385"]}]},
+    {"name": "open evidence", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"select": ["#compare", "v18/trmm-opt"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

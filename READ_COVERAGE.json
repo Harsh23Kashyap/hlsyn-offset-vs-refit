@@ -1,0 +1,47 @@
+{
+  "paper": {
+    "title": "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs",
+    "version": "NeurIPS 2023 Datasets and Benchmarks Track proceedings PDF, DOI 10.52202/075280-1962",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/8dfc3a2720a4112243a285b98e0d4415-Paper-Datasets_and_Benchmarks.pdf",
+    "pdf_sha256": "9797c1e70e9ea803d5d0868d53f76ffc675d2ab7e484f2ca7a9f373528bcef92"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Background",
+    "3 Related Work",
+    "4 The HLSyn Benchmark",
+    "5.1 Baseline Methods",
+    "5.2 Evaluation Protocol",
+    "5.3 Results and Analysis",
+    "6 Conclusion and Future Work",
+    "Tables 1 to 10"
+  ],
+  "pages_total": 12,
+  "pages_read": 9,
+  "pages_skimmed": 3,
+  "figures_total": 3,
+  "figures_inspected": [],
+  "figures_note": "Figures 1 to 3 are illustrations (HLS flow, two example designs, four kernel graphs), not results. The results are in Tables 5 to 10, which text extraction kept intact and which were read in full.",
+  "code": {
+    "repo": "https://github.com/UCLA-DM/HLSyn",
+    "commit": "88ed5321811e5c9d838215f0a4f95f89b3ffcd02",
+    "license": "CC BY-SA 4.0 (README License section; no LICENSE file)",
+    "files_read": [
+      {"path": "README.md", "lines": 82},
+      {"path": "data/HLSyn_data.tar.gz: designs/v18/*.json and designs/v20/*.json (counted fields perf, point, res_util, valid)", "lines": 0}
+    ]
+  },
+  "excluded": [
+    {"path": "pages 10 to 12 (references)", "reason": "skimmed only; no claims taken from them"},
+    {"path": "https://github.com/ZongyueQin/HLSyn baselines/", "reason": "no license; only baselines/README.md read; model will be reimplemented"},
+    {"path": "https://zenodo.org/records/8034115", "reason": "same contents as the GitHub tarball per the README; not downloaded"}
+  ],
+  "open_questions": [
+    "Released v20 JSON has 28 kernels, 13,729 designs and 4,249 with valid=true; the paper reports 29 kernels (Table 3), 14,273 designs for classification and 5,027 for regression (Table 4). Which designs make up the difference?",
+    "Released v18 JSON has 27,867 designs and 8,279 with valid=true; the paper reports 28,017 for classification and 9,439 for regression. Does the regression set include valid=false designs with perf not 0, as the README allows?",
+    "Table 5 reports one RMSE per method per setting over five targets; the paper does not say whether it averages the five per-target RMSEs or computes one RMSE over all targets, or how targets are normalized (Table 4 ranges include negative PERF values, so PERF is transformed).",
+    "The paper does not release the 70:15:15 split or the seeds for the five adaptation repeats."
+  ]
+}

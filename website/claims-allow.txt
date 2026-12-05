@@ -1,0 +1,5 @@
+# Structural numbers: venue year, tool release versions and license versions, not results.
+2023
+2020.2
+2018.3
+4.0
