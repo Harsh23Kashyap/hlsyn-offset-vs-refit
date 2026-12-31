@@ -1,5 +1,7 @@
 # Offset versus refit adaptation on HLSyn held-out kernels
 
+[Study website](https://harsh23kashyap.github.io/hlsyn-offset-vs-refit/)
+
 A small sealed check on the released HLSyn labels (NeurIPS 2023 Datasets and Benchmarks, data at commit 88ed5321811e5c9d838215f0a4f95f89b3ffcd02). HLSyn's Table 5 shows that 10 labeled designs of an unseen kernel cut zero-shot error. This project asks whether most of that gain is a constant per-kernel shift.
 
 ## Question
