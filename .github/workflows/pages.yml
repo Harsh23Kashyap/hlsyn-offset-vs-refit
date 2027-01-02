@@ -33,6 +33,8 @@ jobs:
               assert html.count(target) == 1, name
               path.write_bytes(html.replace(target, target + b' tabindex="-1"'))
           PYTHON
+      - name: Put the measured comparison and saved cases first
+        run: python3 release/opening.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
